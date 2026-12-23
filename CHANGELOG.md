@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.2](https://github.com/eRgo35/comma/compare/comma-v0.5.1...comma-v0.5.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump serde_json from 1.0.154 to 1.0.157 ([#27](https://github.com/eRgo35/comma/issues/27)) ([5486ab1](https://github.com/eRgo35/comma/commit/5486ab19a189a885e204c546844b7c30a2952aea))
+* **deps:** bump ureq from 3.5.2 to 3.6.0 ([#25](https://github.com/eRgo35/comma/issues/25)) ([da4f4df](https://github.com/eRgo35/comma/commit/da4f4dfb4281b2d3c90b0b6ec0adc7d6e5ef14a1))
+
 ## [0.5.1](https://github.com/eRgo35/comma/compare/comma-v0.5.0...comma-v0.5.1) (2026-11-27)
 
 
