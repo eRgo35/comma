@@ -1,3 +1,22 @@
+<p align="center">
+  <img src="docs/images/readme/hero.svg" width="100%" alt="comma: type a comma and what you want, and get the command on your prompt line. For ,delete all .log files it warns that it deletes files and puts rm -- *.log on the line, where it waits for your Enter.">
+</p>
+
+<p align="center">
+  <a href="https://github.com/eRgo35/comma/releases/latest"><img src="https://img.shields.io/github/v/release/eRgo35/comma" alt="Latest release"></a>
+  <a href="https://github.com/eRgo35/comma/actions/workflows/ci.yml"><img src="https://github.com/eRgo35/comma/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFD84D" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#install"><b>Install</b></a> ·
+  <a href="#windows-cmd--clink">Windows</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#privacy">Privacy</a>
+</p>
+
+<p align="center"><sub>The picture is drawn from the examples below, not captured from a live run.</sub></p>
+
 # comma
 
 Ask Claude for a shell command right at your bash prompt, or in cmd.exe with Clink on Windows. Type `,` followed by what you want, press Enter, and the command appears on your prompt line for you to check and run.
@@ -76,6 +95,10 @@ C:\proj> powershell -NoProfile -c "Get-ChildItem -Recurse -Filter *.log | Where-
 
 ## How it works
 
+<p align="center">
+  <img src="docs/images/readme/how-it-works.svg" width="100%" alt="You type a line starting with a comma. Claude replies with a command, which waits on your prompt line until you press Enter, or with a short answer, which is printed.">
+</p>
+
 - Only lines that **start** with `,` at the main prompt are touched. Everything else, including heredoc and continuation lines, behaves exactly as before.
 - Your text is passed to comma raw, before bash parses it, so `>`, `|`, quotes and globs are safe to type.
 - Claude replies with either a command, which replaces your line, or a short answer, which is printed. Risky commands (deleting, overwriting, sudo, network, git push) get a `⚠` line. comma also checks the command itself for the clearly risky ones, in case Claude leaves the warning out. Commands that span several lines or contain control characters are rejected.
@@ -97,6 +120,10 @@ If there is no network, the request times out, or anything else goes wrong, you 
 Ctrl-C cancels a request. Bash discards the typed line on Ctrl-C, but the request is already in history, so press ↑ to get it back.
 
 ## Privacy
+
+<p align="center">
+  <img src="docs/images/readme/privacy.svg" width="100%" alt="Sent with each request: the text after the comma, your current directory path, your OS name and the shell if it is cmd, whether nu is installed, and your previous request with its command. Never sent by comma: file names, file contents and your shell history.">
+</p>
 
 Each request sends:
 
