@@ -17,17 +17,20 @@ clink = os.environ.get("CLINK_EXE", r"C:\Program Files (x86)\clink\clink_x64.exe
 # pywinpty joins argv with MSVC quoting; the leading "call" stops cmd /k from
 # stripping the quotes around a Clink path that contains "(x86)".
 argv = ["cmd.exe", "/d", "/k", "call", clink, "inject", "--quiet", "--profile", profile]
-p = PtyProcess.spawn(argv, cwd=os.getcwd(), env=dict(os.environ), dimensions=(50, 250))
 
-q = queue.Queue()
-def reader():
+def reader(p, q):
     while True:
         try:
             q.put(p.read(4096))
         except EOFError:
             q.put(None)
             return
-threading.Thread(target=reader, daemon=True).start()
+
+def start():
+    global p, q
+    p = PtyProcess.spawn(argv, cwd=os.getcwd(), env=dict(os.environ), dimensions=(50, 250))
+    q = queue.Queue()
+    threading.Thread(target=reader, args=(p, q), daemon=True).start()
 
 def drain(quiet=1.5, limit=15.0, want=""):
     out, end, last = "", time.time() + limit, time.time()
@@ -45,7 +48,16 @@ ansi = re.compile(r"\x1b\][^\x07\x1b]*(\x07|\x1b\\)|\x1b\[[0-9;?]*[ -/]*[@-~]|\x
 def clean(s):
     return ansi.sub("", s).replace("\r", "")
 
-out = clean(drain(quiet=1.0, limit=60.0, want="<<<READY>>>"))
+# On a busy CI runner Clink sometimes never loads into the first consoles. Keys
+# would then go to plain cmd, so start a new console instead.
+for _ in range(3):
+    start()
+    out = clean(drain(quiet=1.0, limit=20.0, want="<<<READY>>>"))
+    if "<<<READY>>>" in out:
+        break
+    p.terminate(force=True)
+else:
+    sys.exit(f"Clink did not load in 3 consoles; the last one showed:\n{out}")
 for i, c in enumerate(chunks, 1):
     keys, _, want = c.partition("\x1f")
     p.write(keys)
